@@ -1,30 +1,53 @@
-# Mini-Project 5 - Retail Sales & Profitability Analysis using SQL
+# Mini-Project 5 - Retail Sales & Profitability Analysis
 
-Analysis of the **Central Superstore** retail dataset (US Central region, 2013-2016) in
-**Microsoft SQL Server (T-SQL)**, database `CentralSuperstoreDB` on SQL Server Express (`.\SQLEXPRESS`).
+### Central Superstore (US Central Region, 2013-2016) · SQL Server + SSMS + T-SQL
 
-**Source data:** `Central_Superstore-1.xlsx` (sheet `Central_Region`) - 2,323 order lines,
-1,175 orders, 629 customers, 1,310 products, 13 states.
+![SQL Server](https://img.shields.io/badge/SQL_Server-Express-AA1F1F?style=flat-square)
+![SSMS](https://img.shields.io/badge/SSMS-Results_to_Grid-1F4E79?style=flat-square)
+![Queries](https://img.shields.io/badge/Analytical_Queries-Q01--Q20-orange?style=flat-square)
+![Tables](https://img.shields.io/badge/Core_Tables-10_(9D_x_1F)-2E7D32?style=flat-square)
 
-## Deliverables (per brief)
+I built a normalized SQL Server database from the flat Central Superstore Excel sheet, loaded it with a BULK-insert ETL, and wrote 20 analytical queries to measure sales, profitability, discounting and customer behaviour across the Central region.
 
-| # | Deliverable | Location |
-|---|---|---|
-| 1 | SQL script file(s) | `sql/` - `1_Create.sql`, `2_Load.sql`, `3_Analytical.sql`, `4_Views.sql`, plus `sql/MiniProject5_AllInOne.sql` and `sql/SSMS_Queries/` (organized copies: 3_Analytical.sql + 4_Views.sql) |
-| 2 | Database schema diagram | `schema/Schema_Diagram.png` (+ `.html` source and `Schema_Diagram.md` with Mermaid ER) |
-| 3 | Query results screenshots | `screenshots/` - live SSMS result grids, captured per `screenshots/README_Screenshots.md` |
-| 4 | KPI report | `reports/KPI_Report.pdf` (+ `.md`) |
-| 5 | Business insights report (9 insights, 6 recommendations) | `reports/Business_Insights_Report.pdf` (+ `.md`) |
-| 6 | Relationships & normalization documentation | `reports/Documentation_Relationships_Normalization.pdf` (+ `.md`) |
+**Source data:** `Central_Superstore-1.xlsx`, sheet `Central_Region` — 2,323 order lines · 1,175 orders · 629 customers · 1,310 products · 13 states.
 
-Brief minimums exceeded: **10 relational tables** (9 dimensions + 1 fact) with PK/FK constraints,
-**20 analytical queries** (Q01-Q20) including multi-table JOINs, CASE classification, subqueries,
-CTEs and window functions, aggregates everywhere, normalized (3NF/BCNF) schema populated from
-Excel, plus a bonus layer of **5 views + 4 stored procedures**.
+---
+
+## Headline results (Q19 scorecard)
+
+| KPI | Value |
+|---|---:|
+| Total Sales | $501,239.89 |
+| Total Profit | $39,706.36 |
+| Profit Margin | 7.92% |
+| Total Orders | 1,175 |
+| Total Customers | 629 |
+| Products Sold | 1,310 |
+| Units Sold | 8,780 |
+| Average Order Value | $426.59 |
+| Average Discount (per line) | 24.04% |
+| Loss-Making Lines | 31.90% |
+
+**The one-line story:** eleven states earn about **+$78k at ~31% margin**, while **Texas + Illinois lose $38,337.24 at about -15%** on ~38% average discounts — and every one of the 741 loss-making lines sits in those two states. Profit collapses above a 30% discount (Q10/Q17).
+
+## Schema at a glance
+
+Normalized snowflake — **10 core tables, 10 foreign keys**, plus `stg_Central_Superstore` as an audit staging copy of the raw Excel sheet.
+
+![Schema diagram](schema/Schema_Diagram.png)
+
+- Product chain: `DimCategory -> DimSubCategory -> DimProduct`
+- Geography chain: `DimState -> DimLocation (PostalCode)`
+- `DimOrder` (order header) ties together customer, order/ship dates, ship mode and postal code
+- `FactSales` (one row per order line) joins `DimOrder` and `DimProduct`
+
+Full relationship and normalization documentation: `reports/Documentation_Relationships_Normalization.pdf` and the live-from-SQL-Server version `reports/Documentation_Relationships_Normalization_SQLServer.md`.
 
 ## How to run
 
-Option A - four scripts via `sqlcmd` (from this folder):
+**Prerequisites:** SQL Server Express (`.\SQLEXPRESS`) + SSMS. The Python helper scripts additionally need ODBC Driver 18.
+
+Option A — four scripts with `sqlcmd` (from this folder):
 
 ```bat
 sqlcmd -S ".\SQLEXPRESS" -E -C -f 65001 -b -i sql\1_Create.sql
@@ -33,60 +56,65 @@ sqlcmd -S ".\SQLEXPRESS" -E -C -f 65001 -b -i sql\3_Analytical.sql
 sqlcmd -S ".\SQLEXPRESS" -E -C -f 65001 -b -i sql\4_Views.sql
 ```
 
-Option B - the combined file: `sql\MiniProject5_AllInOne.sql` (same order, one execution).
+Option B — one combined file: `sql\MiniProject5_AllInOne.sql` (same order, single execution, includes all 20 queries plus the views/procedures smoke tests).
 
-Option C - SSMS: connect to `.\SQLEXPRESS`, open `sql\SSMS_Queries\3_Analytical.sql`
-(it starts with `USE CentralSuperstoreDB;`), Results to Grid, Execute (F5) once - all 20 grids appear.
-`4_Views.sql` in the same folder is the optional bonus (views/procedures).
+Option C — SSMS: connect to `.\SQLEXPRESS`, open `sql\SSMS_Queries\3_Analytical.sql`, set **Query → Results To → Results to Grid**, press **F5** once — all 20 grids appear. `4_Views.sql` in the same folder is the optional bonus (5 views + 4 stored procedures).
 
-> Script 01 drops and recreates `CentralSuperstoreDB`. Script 02 pulls the 2,323 staging rows
-> from `data\stg_Central_Superstore.tsv` with `BULK INSERT` (tab-delimited export of the Excel
-> sheet, generated by `scripts/etl_prepare.py`); the SQL Server service account needs read access
-> to that file.
+> **Notes**
+> - `1_Create.sql` drops and recreates `CentralSuperstoreDB`.
+> - `2_Load.sql` pulls the staging rows with `BULK INSERT` from `data\stg_Central_Superstore.tsv` (tab-delimited export of the Excel sheet, generated by `scripts/etl_prepare.py`). The SQL Server service account needs read access to that file, and the path inside the script is the absolute path used during development — adjust it if you clone the repo elsewhere, or regenerate the TSV with `etl_prepare.py`.
+> - `sql\Diagram_Code.sql` recreates the saved SSMS database diagram (`sp_creatediagram`) if you want it back on a fresh database.
 
-Supporting outputs: `results/Query_Results.xlsx` (index + KPI summary + one sheet per query),
-`results/csv/Q01-Q20.csv`, `results/load_validation_output.txt`,
-`results/views_procedures_output.txt`, `results/metrics.json`.
+## What's in the submission
 
-## Headline findings
+Final hand-over set lives in `sql/photo/`:
 
-- Total sales **$501,239.89**, total profit **$39,706.36**, margin **7.92%** (Q19).
-- **Texas + Illinois lose $38,337.24** (-15.31% margin, ~38% average discount) while the other
-  eleven states earn **+$78,043.61** (+31.11%, ~0.2% discount). All 741 loss-making lines are in TX/IL.
-- Profit collapses above a **30% discount**: 643 heavily discounted lines are ~97% loss-making and
-  destroy ~$53.5k of profit (Q10/Q17).
-- **Furniture** loses money (-1.75% margin) despite $163.8k sales; **Technology** earns +19.77%.
-- 2016 growth was low quality: orders +33% but average order value -25% and profit -62% vs 2015 (Q11).
-- Full analysis: `reports/Business_Insights_Report.pdf`.
+| File | Contents |
+|---|---|
+| `1_Create.sql` … `4_Views.sql` | The four project scripts (DDL, ETL load, 20 queries, views/procedures) |
+| `Diagram_Code.sql` | Code that (re)creates the SSMS database diagram |
+| `All_Output.pdf` | Every SSMS output screenshot, titled by script (15+ pages) |
+| `All_Reports.pdf` | KPI report + Business Insights + Documentation in one file |
+| `CentralSuperstore_Schema.pdf` | My SSMS database diagram, printed to PDF |
+| `stg_Central_Superstore.tsv` | Staging data file used by `2_Load.sql` |
+
+Author-captured screenshots and the separate report PDFs are also kept under `sql/photo/photo/` (by script) and `sql/photo/photo/Reports/`.
+
+## Query coverage
+
+20 analytical queries (Q01–Q20) in `sql/3_Analytical.sql`, each headed with its number and the business question it answers — multi-table JOINs, `CASE` banding/classification, scalar subqueries, CTEs, `LAG`/`ROW_NUMBER` window functions, `TOP`, `HAVING` and KPI aggregation. Q05 also reports average profit per category (`AvgProfit`: Technology $80.23, Office Supplies $6.24, Furniture -$5.97).
+
+Bonus layer (`4_Views.sql`): 5 views (`vw_SalesDetail`, `vw_StateSalesSummary`, `vw_MonthlySalesSummary`, `vw_ProductPerformance`, `vw_ExecutiveKPI`) and 4 stored procedures (`sp_GetStatePerformance`, `sp_GetCategorySalesByDateRange`, `sp_GetCategoryKPI`, `sp_GetTopProducts`).
 
 ## Project structure
 
 ```
 MiniProject5/
   README.md                  <- this file
-  sql/                       01 DDL/schema | 02 ETL load | 03 queries Q01-Q20 | 04 views+procs
-                             MiniProject5_AllInOne.sql | SSMS_Queries/3_Analytical.sql + 4_Views.sql
-  schema/                    Schema_Diagram.png/html/md (ER diagram)
-  screenshots/               Live SSMS result-grid screenshots + README_Screenshots.md checklist
-  reports/                   KPI_Report, Business_Insights_Report,
-                             Documentation_Relationships_Normalization (.md + .pdf)
-  results/                   Query_Results.xlsx, csv/, load_validation_output.txt,
-                             views_procedures_output.txt, metrics.json, queries/*.json
-  charts/                    12 charts used by the reports
-  data/                      stg_Central_Superstore.tsv (tab-delimited staging export of the Excel sheet, BULK INSERT source for 02_Load)
-  scripts/                   etl_prepare.py | run_queries.py | compute_metrics.py |
-                             export_results.py | make_charts.py | make_schema_diagram.py |
-                             make_ssms_query_files.py | build_reports.py | build_all_in_one.py
+  sql/                       1_Create | 2_Load | 3_Analytical (Q01-Q20) | 4_Views
+                             MiniProject5_AllInOne.sql | Diagram_Code.sql | SSMS_Queries/
+  sql/photo/                 final submission set (codes + All_Output.pdf + All_Reports.pdf
+                             + CentralSuperstore_Schema.pdf + stg TSV + photo/ screenshots & reports)
+  schema/                    Schema_Diagram.png / .pdf / .html / .md (ER diagram)
+  reports/                   KPI, Business Insights, Documentation (.md + .pdf)
+  results/                   Query_Results.xlsx, csv/Q01-Q20.csv, query JSONs, metrics.json,
+                             load/views validation outputs
+  charts/                    12 charts used in the reports
+  data/                      stg_Central_Superstore.tsv (BULK INSERT source for 02_Load)
+  scripts/                   etl_prepare | run_queries | compute_metrics | export_results |
+                             make_charts | make_schema_diagram | make_ssms_query_files |
+                             build_reports | build_all_in_one
 ```
 
-## Schema at a glance
+## Reproducing the exports
 
-Normalized snowflake (10 tables, 10 FKs, 9 indexes, 8 CHECK constraints):
+```bat
+python scripts\etl_prepare.py        :: Excel -> TSV + regenerate 2_Load.sql
+python scripts\run_queries.py        :: run Q01-Q20, save results/queries/*.json
+python scripts\compute_metrics.py    :: rebuild results/metrics.json
+python scripts\export_results.py     :: Query_Results.xlsx + csv exports
+python scripts\build_reports.py      :: reports/*.md + *.pdf
+python scripts\build_all_in_one.py   :: sql/MiniProject5_AllInOne.sql
+```
 
-- Product chain: `DimCategory -> DimSubCategory -> DimProduct`
-- Order chain: `DimCustomer`, `DimDate` (Order/Ship role-playing), `DimShipMode`,
-  `DimLocation -> DimState` all referenced by `DimOrder`
-- Fact: `FactSales` (order-line grain) -> `DimOrder` + `DimProduct`
-
-See `schema/Schema_Diagram.png` and `reports/Documentation_Relationships_Normalization.pdf` for the
-full relationship/normalization documentation.
+Full findings are in `reports/Business_Insights_Report.pdf` (9 insights, 6 prioritised recommendations) and `sql/photo/All_Reports.pdf`.
