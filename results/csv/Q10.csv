@@ -1,5 +1,0 @@
-﻿DiscountBand,OrderLines,AvgDiscountPct,TotalSales,TotalProfit,ProfitMarginPct,LossMakingLines
-No Discount (0%),828,0.0,243150.64,76125.44,31.31,0
-Low (10%-20%),852,19.79,128955.15,15973.2,12.39,115
-Medium (30%-40%),187,30.98,98974.97,-11598.84,-11.72,170
-High (50%-80%),456,72.76,30159.13,-40793.44,-135.26,456
