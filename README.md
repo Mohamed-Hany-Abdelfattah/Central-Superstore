@@ -1,23 +1,35 @@
 <div align="center">
-
-# Central Superstore — Sales & Profitability Analysis
-
-### Mini-Project 5 · SQL Server · SSMS · T-SQL
-
-![SQL Server](https://img.shields.io/badge/SQL_Server-Express-AA1F1F?style=flat-square)
-![SSMS](https://img.shields.io/badge/SSMS-Results_to_Grid-1F4E79?style=flat-square)
-![Queries](https://img.shields.io/badge/Analytical_Queries-Q01--Q20-E8590C?style=flat-square)
-![Core Tables](https://img.shields.io/badge/Core_Tables-10_(9D_+_1F)-2E7D32?style=flat-square)
-
+  <img src="banner.png" alt="Central Superstore - Sales and Profitability Analysis" width="100%">
 </div>
 
-I built a normalized SQL Server database from the flat Central Superstore Excel sheet, loaded it with a BULK-insert ETL, and wrote 20 analytical queries to measure sales, profitability, discounting and customer behaviour across the US Central region (2013–2016).
+<p align="center">
+  <img src="https://img.shields.io/badge/SQL_Server-Express-AA1F1F?style=flat-square" alt="SQL Server Express">
+  <img src="https://img.shields.io/badge/SSMS-Results_to_Grid-1F4E79?style=flat-square" alt="SSMS">
+  <img src="https://img.shields.io/badge/Queries-Q01--Q20-E8590C?style=flat-square" alt="20 analytical queries">
+  <img src="https://img.shields.io/badge/Core_Tables-10-blue?style=flat-square" alt="10 core tables">
+  <img src="https://img.shields.io/badge/Deliverables-PDF-2E7D32?style=flat-square" alt="PDF deliverables">
+</p>
 
-**Source data:** `Central_Superstore-1.xlsx`, sheet `Central_Region` — 2,323 order lines · 1,175 orders · 629 customers · 1,310 products · 13 states.
+## Contents
+
+- [About](#about)
+- [Key results](#key-results)
+- [Schema](#schema)
+- [Repository files](#repository-files)
+- [How to run](#how-to-run)
+- [Query coverage](#query-coverage)
+- [Author](#author)
 
 ---
 
-## Headline results
+## About
+
+I built a normalized SQL Server database from the flat Central Superstore Excel sheet, loaded it with a BULK-insert ETL, and wrote 20 analytical queries to measure sales, profitability, discounting and customer behaviour across the US Central region (2013–2016).
+
+> [!NOTE]
+> **Source data:** `Central_Superstore-1.xlsx`, sheet `Central_Region` — 2,323 order lines · 1,175 orders · 629 customers · 1,310 products · 13 states.
+
+## Key results
 
 | KPI | Value |
 |---|---:|
@@ -32,34 +44,34 @@ I built a normalized SQL Server database from the flat Central Superstore Excel 
 | Average Discount (per line) | 24.04% |
 | Loss-Making Lines | 31.90% |
 
-**The one-line story:** eleven states earn about **+$78k at ~31% margin**, while **Texas + Illinois lose $38,337.24 at about −15%** on ~38% average discounts — and every one of the 741 loss-making lines sits in those two states. Profit collapses above a 30% discount (Q10/Q17).
+> [!IMPORTANT]
+> Eleven states earn about **+$78k at ~31% margin**, while **Texas + Illinois lose $38,337.24 at about −15%** on ~38% average discounts — and every one of the 741 loss-making lines sits in those two states. Profit collapses above a 30% discount (Q10/Q17).
 
----
+## Schema
 
-## Schema at a glance
+Normalized snowflake — **10 core tables, 10 foreign keys**, plus `stg_Central_Superstore` as an audit staging copy of the raw Excel sheet.
 
-Normalized snowflake — **10 core tables, 10 foreign keys** (plus `stg_Central_Superstore` as an audit staging copy of the raw Excel sheet).
-
-- Product chain: `DimCategory → DimSubCategory → DimProduct`
-- Geography chain: `DimState → DimLocation (PostalCode)`
-- `DimOrder` (order header) ties together customer, order/ship dates, ship mode and postal code
-- `FactSales` (one row per order line) joins `DimOrder` and `DimProduct`
+```
+DimCategory -> DimSubCategory -> DimProduct
+DimState -> DimLocation (PostalCode)
+DimCustomer / DimDate / DimShipMode / DimLocation -> DimOrder
+FactSales -> DimOrder + DimProduct
+```
 
 Full diagram: [CentralSuperstore_Schema.pdf](CentralSuperstore_Schema.pdf)
 
----
-
-## Files in this repository
+## Repository files
 
 | File | Description |
 |---|---|
 | `1_Create.sql` | Creates `CentralSuperstoreDB` — 10 tables, PKs, FKs, indexes, CHECK constraints |
-| `2_Load.sql` | Loads the TSV staging file with `BULK INSERT`, then transforms it into the normalized tables + validation grids |
+| `2_Load.sql` | BULK-loads the staging TSV, transforms it into the normalized tables, and validates counts/tie-out/orphans |
 | `3_Analytical.sql` | The 20 analytical queries Q01–Q20, each headed by its number and business question |
 | `4_Views.sql` | Bonus layer: 5 views + 4 stored procedures with verification calls |
-| `All_Output.pdf` | Every SSMS output screenshot, titled by script (Create → Load → Analytical → Views → Diagram) |
-| `All_Reports.pdf` | KPI Report + Business Insights + Documentation, bound in one file |
-| `CentralSuperstore_Schema.pdf` | The SSMS database diagram, printed to PDF |
+| `All_Output.pdf` | Every SSMS output screenshot, titled by script (15 pages) |
+| `All_Reports.pdf` | KPI Report + Business Insights + Documentation in one file (20 pages) |
+| `CentralSuperstore_Schema.pdf` | My SSMS database diagram, printed to PDF |
+| `banner.png` | Repository header image |
 
 ## How to run
 
@@ -74,13 +86,17 @@ sqlcmd -S ".\SQLEXPRESS" -E -C -f 65001 -b -i 3_Analytical.sql
 sqlcmd -S ".\SQLEXPRESS" -E -C -f 65001 -b -i 4_Views.sql
 ```
 
-Or in SSMS: open `3_Analytical.sql`, set **Query → Results To → Results to Grid**, press **F5** once — all 20 grids appear. `4_Views.sql` is the optional bonus (views/procedures).
+Or in SSMS: open `3_Analytical.sql`, set **Query → Results To → Results to Grid**, press **F5** once — all 20 grids appear.
 
-> **Data note:** `2_Load.sql` pulls the staging rows from `stg_Central_Superstore.tsv` (tab-delimited export of the Excel sheet) with `BULK INSERT`. Place that file at the path referenced in the script (or update the path), and make sure the SQL Server service account can read it. Run `1_Create.sql` first — it drops and recreates the database.
+> [!WARNING]
+> Run `1_Create.sql` first — it drops and recreates the database. `2_Load.sql` pulls the staging rows with `BULK INSERT` from `stg_Central_Superstore.tsv` (tab-delimited export of the Excel sheet); make sure that file sits at the path referenced in the script (or update the path) and that the SQL Server service account can read it.
 
----
+## Query coverage
 
-## Query coverage (Q01–Q20)
+<details>
+<summary><b>20 analytical queries (Q01–Q20) — click to expand</b></summary>
+
+<br>
 
 | Query | Question it answers |
 |---|---|
@@ -105,7 +121,9 @@ Or in SSMS: open `3_Analytical.sql`, set **Query → Results To → Results to G
 | Q19 | What are the headline KPIs of the Central region? |
 | Q20 | Which customers contribute the most revenue and profit? |
 
-Techniques used: multi-table JOINs, `CASE` classification, scalar subqueries, CTEs, `LAG` / `ROW_NUMBER` window functions, `TOP`, `HAVING` and KPI aggregation — all outputs are captured in `All_Output.pdf`.
+Techniques used: multi-table JOINs, `CASE` classification, scalar subqueries, CTEs, `LAG` / `ROW_NUMBER` window functions, `TOP`, `HAVING` and KPI aggregation. All outputs are captured in `All_Output.pdf`.
+
+</details>
 
 ---
 
