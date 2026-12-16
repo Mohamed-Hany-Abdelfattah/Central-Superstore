@@ -1,0 +1,43 @@
+{
+ "id": "Q16",
+ "number": 16,
+ "title": "Top-Selling Product per Category",
+ "tags": [
+  "CTE",
+  "ROW_NUMBER",
+  "Subquery-style filter"
+ ],
+ "question": "Which product is the best seller inside each category?",
+ "sql": "WITH ProductSales AS\n(\n    SELECT\n        cat.CategoryName                                     AS Category,\n        p.ProductID                                          AS ProductID,\n        p.ProductName                                        AS ProductName,\n        SUM(f.Sales)                                         AS TotalSales,\n        SUM(f.Profit)                                        AS TotalProfit\n    FROM dbo.FactSales AS f\n    INNER JOIN dbo.DimProduct AS p\n        ON p.ProductID = f.ProductID\n    INNER JOIN dbo.DimSubCategory AS sc\n        ON sc.SubCategoryID = p.SubCategoryID\n    INNER JOIN dbo.DimCategory AS cat\n        ON cat.CategoryID = sc.CategoryID\n    GROUP BY cat.CategoryName, p.ProductID, p.ProductName\n),\nRanked AS\n(\n    SELECT\n        Category, ProductID, ProductName, TotalSales, TotalProfit,\n        ROW_NUMBER() OVER (PARTITION BY Category ORDER BY TotalSales DESC) AS rn\n    FROM ProductSales\n)\nSELECT\n    Category,\n    ProductID,\n    ProductName,\n    CAST(TotalSales  AS DECIMAL(14,2))                       AS TotalSales,\n    CAST(TotalProfit AS DECIMAL(14,2))                       AS TotalProfit\nFROM Ranked\nWHERE rn = 1\nORDER BY Category;",
+ "columns": [
+  "Category",
+  "ProductID",
+  "ProductName",
+  "TotalSales",
+  "TotalProfit"
+ ],
+ "rows": [
+  [
+   "Furniture",
+   "FUR-CH-10002024",
+   "HON 5400 Series Task Chairs for Big and Tall",
+   6939.7,
+   210.29
+  ],
+  [
+   "Office Supplies",
+   "OFF-BI-10001120",
+   "Ibico EPK-21 Electric Binding System",
+   11339.94,
+   1700.99
+  ],
+  [
+   "Technology",
+   "TEC-CO-10004722",
+   "Canon imageCLASS 2200 Advanced Copier",
+   17499.95,
+   8399.98
+  ]
+ ],
+ "row_count": 3
+}

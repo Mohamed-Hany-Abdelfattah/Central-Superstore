@@ -1,0 +1,14 @@
+﻿State,TotalOrders,TotalSales,TotalProfit,ProfitMarginPct,SalesPerformanceTier,ProfitStatus
+Texas,487,170188.05,-25729.36,-15.12,Tier 1 - Top Performer,Loss-Making
+Illinois,276,80166.1,-12607.89,-15.73,Tier 2 - Strong Performer,Loss-Making
+Michigan,117,76269.61,24463.19,32.07,Tier 2 - Strong Performer,Profitable
+Indiana,73,53555.36,18382.94,34.33,Tier 2 - Strong Performer,Profitable
+Wisconsin,53,32114.61,8401.8,26.16,Tier 3 - Moderate Performer,Profitable
+Minnesota,44,29863.15,10823.19,36.24,Tier 3 - Moderate Performer,Profitable
+Missouri,30,22205.15,6436.21,28.99,Tier 3 - Moderate Performer,Profitable
+Oklahoma,34,19683.39,4853.96,24.66,Tier 4 - Low Volume,Profitable
+Nebraska,23,7464.93,2037.09,27.29,Tier 4 - Low Volume,Profitable
+Iowa,17,4579.76,1183.81,25.85,Tier 4 - Low Volume,Profitable
+Kansas,14,2914.31,836.44,28.7,Tier 4 - Low Volume,Profitable
+South Dakota,5,1315.56,394.83,30.01,Tier 4 - Low Volume,Profitable
+North Dakota,2,919.91,230.15,25.02,Tier 4 - Low Volume,Profitable

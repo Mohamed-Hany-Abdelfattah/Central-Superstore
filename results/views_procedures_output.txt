@@ -1,0 +1,71 @@
+﻿Changed database context to 'CentralSuperstoreDB'.
+TotalSales|TotalProfit|ProfitMarginPct|TotalOrders|TotalCustomers|TotalProducts|TotalUnitsSold|AvgOrderValue|AvgLineProfit|MaxLineSales|AvgDiscountPct|LossMakingLinesPct
+----------|-----------|---------------|-----------|--------------|-------------|--------------|-------------|-------------|------------|--------------|------------------
+501239.89|39706.36|7.92|1175|629|1310|8780|426.59|17.09|17499.95|24.04|31.90
+StateName|TotalOrders|ActiveCustomers|UnitsSold|TotalSales|TotalProfit|ProfitMarginPct|AvgDiscountPct
+---------|-----------|---------------|---------|----------|-----------|---------------|--------------
+Texas|487|370|3724|170188.05|-25729.36|-15.12|37.02
+Illinois|276|237|1845|80166.10|-12607.89|-15.73|39.00
+Michigan|117|106|946|76269.61|24463.19|32.07|.71
+Indiana|73|70|578|53555.36|18382.94|34.33|.00
+Wisconsin|53|52|463|32114.61|8401.80|26.16|.00
+ProductID|ProductName|Category|SubCategory|OrderLines|UnitsSold|TotalSales|TotalProfit|ProfitMarginPct|AvgDiscountPct|ProfitClass
+---------|-----------|--------|-----------|----------|---------|----------|-----------|---------------|--------------|-----------
+TEC-CO-10004722|Canon imageCLASS 2200 Advanced Copier|Technology|Copiers|1|5|17499.95|8399.98|48.00|.00|High Profit
+TEC-MA-10000822|Lexmark MX611dhe Monochrome Laser Printer|Technology|Machines|3|13|14279.92|-1189.99|-8.33|30.00|Loss
+OFF-BI-10001120|Ibico EPK-21 Electric Binding System|Office Supplies|Binders|2|10|11339.94|1700.99|15.00|40.00|High Profit
+OFF-BI-10000545|GBC Ibimaster 500 Manual ProClick Binding System|Office Supplies|Binders|2|18|10653.72|3804.90|35.71|40.00|High Profit
+OFF-BI-10004995|GBC DocuBind P400 Electric Binding System|Office Supplies|Binders|3|16|8710.34|-3048.62|-35.00|53.33|Loss
+SalesLineID|OrderID|OrderDate|OrderYear|OrderQuarter|OrderYearMonth|ShipDate|ShipDays|CustomerID|CustomerName|Segment|ProductID|ProductName|SubCategoryName|Category|PostalCode|City|StateName|Region|Country|ShipMode|Quantity|Sales|Discount|Profit
+-----------|-------|---------|---------|------------|--------------|--------|--------|----------|------------|-------|---------|-----------|---------------|--------|----------|----|---------|------|-------|--------|--------|-----|--------|------
+6827|CA-2013-118689|2015-10-03|2015|4|2015-10|2015-10-10|7|TC-20980|Tamara Chand|Corporate|TEC-CO-10004722|Canon imageCLASS 2200 Advanced Copier|Copiers|Technology|47905|Lafayette|Indiana|Central|United States|Standard Class|5|17499.9500|.000|8399.9760
+9040|CA-2013-117121|2015-12-18|2015|4|2015-12|2015-12-22|4|AB-10105|Adrian Barton|Consumer|OFF-BI-10000545|GBC Ibimaster 500 Manual ProClick Binding System|Binders|Office Supplies|48205|Detroit|Michigan|Central|United States|Standard Class|13|9892.7400|.000|4946.3700
+4099|CA-2011-116904|2013-09-23|2013|3|2013-09|2013-09-28|5|SC-20095|Sanjit Chand|Consumer|OFF-BI-10001120|Ibico EPK-21 Electric Binding System|Binders|Office Supplies|55407|Minneapolis|Minnesota|Central|United States|Standard Class|5|9449.9500|.000|4630.4755
+166|CA-2011-139892|2013-09-08|2013|3|2013-09|2013-09-12|4|BM-11140|Becky Martin|Consumer|TEC-MA-10000822|Lexmark MX611dhe Monochrome Laser Printer|Machines|Technology|78207|San Antonio|Texas|Central|United States|Standard Class|8|8159.9520|.400|-1359.9920
+6521|CA-2014-138289|2016-01-17|2016|1|2016-01|2016-01-19|2|AR-10540|Andy Reiter|Consumer|OFF-BI-10004995|GBC DocuBind P400 Electric Binding System|Binders|Office Supplies|49201|Jackson|Michigan|Central|United States|Second Class|4|5443.9600|.000|2504.2216
+StateName|TotalOrders|TotalSales|TotalProfit|ProfitMarginPct|AvgDiscountPct
+---------|-----------|----------|-----------|---------------|--------------
+Texas|487|170188.05|-25729.36|-15.12|37.02
+Illinois|276|80166.10|-12607.89|-15.73|39.00
+Michigan|117|76269.61|24463.19|32.07|.71
+Indiana|73|53555.36|18382.94|34.33|.00
+Wisconsin|53|32114.61|8401.80|26.16|.00
+Minnesota|44|29863.15|10823.19|36.24|.00
+Missouri|30|22205.15|6436.21|28.99|.00
+Oklahoma|34|19683.39|4853.96|24.66|.00
+Nebraska|23|7464.93|2037.09|27.29|.00
+Iowa|17|4579.76|1183.81|25.85|.00
+Kansas|14|2914.31|836.44|28.70|.00
+South Dakota|5|1315.56|394.83|30.01|.00
+North Dakota|2|919.91|230.15|25.02|.00
+StateName|TotalOrders|TotalSales|TotalProfit|ProfitMarginPct|AvgDiscountPct
+---------|-----------|----------|-----------|---------------|--------------
+Texas|487|170188.05|-25729.36|-15.12|37.02
+Category|OrderLines|TotalSales|TotalProfit|ProfitMarginPct
+--------|----------|----------|-----------|---------------
+Technology|116|50863.41|13760.52|27.05
+Furniture|136|50773.18|-253.51|-.50
+Office Supplies|351|45792.79|6392.15|13.96
+Category|TotalSales|TotalProfit|ProfitMarginPct
+--------|----------|-----------|---------------
+Furniture|163797.16|-2871.05|-1.75
+ProductID|ProductName|Category|TotalSales|TotalProfit
+---------|-----------|--------|----------|-----------
+TEC-CO-10004722|Canon imageCLASS 2200 Advanced Copier|Technology|17499.95|8399.98
+TEC-MA-10000822|Lexmark MX611dhe Monochrome Laser Printer|Technology|14279.92|-1189.99
+TEC-CO-10003763|Canon PC1060 Personal Laser Copier|Technology|4899.93|2302.97
+TEC-PH-10004165|Mitel MiVoice 5330e IP Phone|Technology|4179.85|516.98
+TEC-PH-10000895|Polycom VVX 310 VoIP phone|Technology|3167.82|503.97
+ViewName
+--------
+vw_ExecutiveKPI
+vw_MonthlySalesSummary
+vw_ProductPerformance
+vw_SalesDetail
+vw_StateSalesSummary
+ProcedureName
+-------------
+sp_GetCategoryKPI
+sp_GetCategorySalesByDateRange
+sp_GetStatePerformance
+sp_GetTopProducts

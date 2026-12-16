@@ -1,0 +1,10 @@
+﻿State,TotalOrders,TotalSales,TotalProfit,AvgStateSales,GapToAvgSales,ProfitStatus
+Wisconsin,53,32114.61,8401.8,38556.91,-6442.3,Profitable
+Minnesota,44,29863.15,10823.19,38556.91,-8693.76,Profitable
+Missouri,30,22205.15,6436.21,38556.91,-16351.76,Profitable
+Oklahoma,34,19683.39,4853.96,38556.91,-18873.52,Profitable
+Nebraska,23,7464.93,2037.09,38556.91,-31091.98,Profitable
+Iowa,17,4579.76,1183.81,38556.91,-33977.15,Profitable
+Kansas,14,2914.31,836.44,38556.91,-35642.6,Profitable
+South Dakota,5,1315.56,394.83,38556.91,-37241.35,Profitable
+North Dakota,2,919.91,230.15,38556.91,-37637.0,Profitable

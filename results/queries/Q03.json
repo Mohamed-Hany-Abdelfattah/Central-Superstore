@@ -1,0 +1,58 @@
+{
+ "id": "Q03",
+ "number": 3,
+ "title": "Customer Segment Performance",
+ "tags": [
+  "JOIN",
+  "Aggregation"
+ ],
+ "question": "Which customer segment performs best?",
+ "sql": "SELECT\n    c.Segment                                                AS Segment,\n    COUNT(DISTINCT f.OrderID)                                AS TotalOrders,\n    COUNT(DISTINCT o.CustomerID)                             AS ActiveCustomers,\n    SUM(f.Quantity)                                          AS UnitsSold,\n    CAST(SUM(f.Sales)  AS DECIMAL(14,2))                     AS TotalSales,\n    CAST(SUM(f.Profit) AS DECIMAL(14,2))                     AS TotalProfit,\n    CAST(SUM(f.Profit) / NULLIF(SUM(f.Sales), 0) * 100 AS DECIMAL(6,2)) AS ProfitMarginPct,\n    CAST(SUM(f.Sales) / NULLIF(COUNT(DISTINCT f.OrderID), 0) AS DECIMAL(12,2)) AS AvgOrderValue,\n    CAST(AVG(f.Discount) * 100 AS DECIMAL(6,2))              AS AvgDiscountPct\nFROM dbo.FactSales AS f\nINNER JOIN dbo.DimOrder AS o\n    ON o.OrderID = f.OrderID\nINNER JOIN dbo.DimCustomer AS c\n    ON c.CustomerID = o.CustomerID\nGROUP BY c.Segment\nORDER BY TotalProfit DESC;",
+ "columns": [
+  "Segment",
+  "TotalOrders",
+  "ActiveCustomers",
+  "UnitsSold",
+  "TotalSales",
+  "TotalProfit",
+  "ProfitMarginPct",
+  "AvgOrderValue",
+  "AvgDiscountPct"
+ ],
+ "rows": [
+  [
+   "Corporate",
+   348,
+   180,
+   2604,
+   157995.81,
+   18703.9,
+   11.84,
+   454.01,
+   23.98
+  ],
+  [
+   "Home Office",
+   223,
+   121,
+   1657,
+   91212.64,
+   12438.41,
+   13.64,
+   409.03,
+   20.89
+  ],
+  [
+   "Consumer",
+   604,
+   328,
+   4519,
+   252031.43,
+   8564.05,
+   3.4,
+   417.27,
+   25.2
+  ]
+ ],
+ "row_count": 3
+}

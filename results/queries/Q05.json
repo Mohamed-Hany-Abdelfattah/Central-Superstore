@@ -1,0 +1,50 @@
+{
+ "id": "Q05",
+ "number": 5,
+ "title": "Category Discount & Profitability",
+ "tags": [
+  "Multi-table JOIN",
+  "Aggregation"
+ ],
+ "question": "Which product categories have the highest discounts?",
+ "sql": "SELECT\n    cat.CategoryName                                         AS Category,\n    COUNT(*)                                                 AS OrderLines,\n    CAST(AVG(f.Discount) * 100 AS DECIMAL(6,2))              AS AvgDiscountPct,\n    CAST(SUM(f.Sales)  AS DECIMAL(14,2))                     AS TotalSales,\n    CAST(SUM(f.Profit) AS DECIMAL(14,2))                     AS TotalProfit,\n    CAST(AVG(f.Profit) AS DECIMAL(12,2))                     AS AvgProfit,\n    CAST(SUM(f.Profit) / NULLIF(SUM(f.Sales), 0) * 100 AS DECIMAL(6,2)) AS ProfitMarginPct\nFROM dbo.FactSales AS f\nINNER JOIN dbo.DimProduct AS p\n    ON p.ProductID = f.ProductID\nINNER JOIN dbo.DimSubCategory AS sc\n    ON sc.SubCategoryID = p.SubCategoryID\nINNER JOIN dbo.DimCategory AS cat\n    ON cat.CategoryID = sc.CategoryID\nGROUP BY cat.CategoryName\nORDER BY AvgDiscountPct DESC;",
+ "columns": [
+  "Category",
+  "OrderLines",
+  "AvgDiscountPct",
+  "TotalSales",
+  "TotalProfit",
+  "AvgProfit",
+  "ProfitMarginPct"
+ ],
+ "rows": [
+  [
+   "Furniture",
+   481,
+   29.74,
+   163797.16,
+   -2871.05,
+   -5.97,
+   -1.75
+  ],
+  [
+   "Office Supplies",
+   1422,
+   25.27,
+   167026.42,
+   8879.98,
+   6.24,
+   5.32
+  ],
+  [
+   "Technology",
+   420,
+   13.31,
+   170416.31,
+   33697.43,
+   80.23,
+   19.77
+  ]
+ ],
+ "row_count": 3
+}

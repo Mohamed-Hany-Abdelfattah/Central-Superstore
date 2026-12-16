@@ -1,0 +1,64 @@
+{
+ "id": "Q09",
+ "number": 9,
+ "title": "Shipping Performance by Ship Mode",
+ "tags": [
+  "JOIN",
+  "DATEDIFF"
+ ],
+ "question": "How fast and how profitably does each shipping mode perform?",
+ "sql": "SELECT\n    sm.ShipModeName                                          AS ShipMode,\n    COUNT(DISTINCT f.OrderID)                                AS TotalOrders,\n    COUNT(*)                                                 AS OrderLines,\n    CAST(AVG(CAST(DATEDIFF(DAY, od.FullDate, sd.FullDate) AS DECIMAL(6,2))) AS DECIMAL(5,2)) AS AvgShipDays,\n    MIN(DATEDIFF(DAY, od.FullDate, sd.FullDate))             AS MinShipDays,\n    MAX(DATEDIFF(DAY, od.FullDate, sd.FullDate))             AS MaxShipDays,\n    CAST(SUM(f.Sales)  AS DECIMAL(14,2))                     AS TotalSales,\n    CAST(SUM(f.Profit) AS DECIMAL(14,2))                     AS TotalProfit\nFROM dbo.FactSales AS f\nINNER JOIN dbo.DimOrder AS o\n    ON o.OrderID = f.OrderID\nINNER JOIN dbo.DimShipMode AS sm\n    ON sm.ShipModeID = o.ShipModeID\nINNER JOIN dbo.DimDate AS od\n    ON od.DateKey = o.OrderDateKey\nINNER JOIN dbo.DimDate AS sd\n    ON sd.DateKey = o.ShipDateKey\nGROUP BY sm.ShipModeName\nORDER BY AvgShipDays;",
+ "columns": [
+  "ShipMode",
+  "TotalOrders",
+  "OrderLines",
+  "AvgShipDays",
+  "MinShipDays",
+  "MaxShipDays",
+  "TotalSales",
+  "TotalProfit"
+ ],
+ "rows": [
+  [
+   "Same Day",
+   62,
+   120,
+   0.03,
+   0,
+   1,
+   20415.41,
+   1531.88
+  ],
+  [
+   "First Class",
+   174,
+   299,
+   2.32,
+   1,
+   3,
+   58746.92,
+   3707.27
+  ],
+  [
+   "Second Class",
+   224,
+   465,
+   3.33,
+   2,
+   5,
+   103550.01,
+   9114.83
+  ],
+  [
+   "Standard Class",
+   715,
+   1439,
+   4.99,
+   4,
+   7,
+   318527.56,
+   25352.38
+  ]
+ ],
+ "row_count": 4
+}

@@ -1,0 +1,4 @@
+﻿Segment,TotalOrders,ActiveCustomers,UnitsSold,TotalSales,TotalProfit,ProfitMarginPct,AvgOrderValue,AvgDiscountPct
+Corporate,348,180,2604,157995.81,18703.9,11.84,454.01,23.98
+Home Office,223,121,1657,91212.64,12438.41,13.64,409.03,20.89
+Consumer,604,328,4519,252031.43,8564.05,3.4,417.27,25.2

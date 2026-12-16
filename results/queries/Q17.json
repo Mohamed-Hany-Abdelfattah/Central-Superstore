@@ -1,0 +1,46 @@
+{
+ "id": "Q17",
+ "number": 17,
+ "title": "High-Discount, Loss-Making Order Lines",
+ "tags": [
+  "CASE",
+  "Filtered Aggregation"
+ ],
+ "question": "How much profit is lost on heavily discounted order lines?",
+ "sql": "SELECT\n    CASE\n        WHEN f.Discount >= 0.60 THEN '60%-80% Discount'\n        WHEN f.Discount >= 0.40 THEN '40%-50% Discount'\n        ELSE '30%-32% Discount'\n    END                                                      AS DiscountGroup,\n    COUNT(*)                                                 AS OrderLines,\n    SUM(CASE WHEN f.Profit < 0 THEN 1 ELSE 0 END)            AS LossMakingLines,\n    CAST(SUM(CASE WHEN f.Profit < 0 THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS DECIMAL(6,2)) AS LossLineRatePct,\n    CAST(SUM(f.Sales) AS DECIMAL(14,2))                      AS TotalSales,\n    CAST(SUM(CASE WHEN f.Profit < 0 THEN f.Profit ELSE 0 END) AS DECIMAL(14,2)) AS LostProfit\nFROM dbo.FactSales AS f\nWHERE f.Discount >= 0.30\nGROUP BY\n    CASE\n        WHEN f.Discount >= 0.60 THEN '60%-80% Discount'\n        WHEN f.Discount >= 0.40 THEN '40%-50% Discount'\n        ELSE '30%-32% Discount'\n    END\nORDER BY MIN(f.Discount);",
+ "columns": [
+  "DiscountGroup",
+  "OrderLines",
+  "LossMakingLines",
+  "LossLineRatePct",
+  "TotalSales",
+  "LostProfit"
+ ],
+ "rows": [
+  [
+   "30%-32% Discount",
+   174,
+   162,
+   93.1,
+   79428.75,
+   -9319.44
+  ],
+  [
+   "40%-50% Discount",
+   31,
+   26,
+   83.87,
+   26096.89,
+   -7194.39
+  ],
+  [
+   "60%-80% Discount",
+   438,
+   438,
+   100.0,
+   23608.46,
+   -36483.69
+  ]
+ ],
+ "row_count": 3
+}

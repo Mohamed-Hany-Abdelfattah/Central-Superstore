@@ -1,0 +1,49 @@
+{
+ "id": "Q12",
+ "number": 12,
+ "title": "Product Profitability Classification",
+ "tags": [
+  "CASE",
+  "CTE"
+ ],
+ "question": "How many products are High Profit, Medium Profit, Low Profit or Loss?",
+ "sql": "WITH ProductProfit AS\n(\n    SELECT\n        p.ProductID,\n        p.ProductName,\n        SUM(f.Sales)  AS TotalSales,\n        SUM(f.Profit) AS TotalProfit\n    FROM dbo.FactSales AS f\n    INNER JOIN dbo.DimProduct AS p\n        ON p.ProductID = f.ProductID\n    GROUP BY p.ProductID, p.ProductName\n),\nClassified AS\n(\n    SELECT\n        ProductID,\n        TotalSales,\n        TotalProfit,\n        CASE\n            WHEN TotalProfit < 0     THEN 'Loss'\n            WHEN TotalProfit >= 500  THEN 'High Profit'\n            WHEN TotalProfit >= 100  THEN 'Medium Profit'\n            ELSE 'Low Profit'\n        END AS ProfitClass\n    FROM ProductProfit\n)\nSELECT\n    ProfitClass,\n    COUNT(*)                                                 AS ProductCount,\n    CAST(SUM(TotalSales)  AS DECIMAL(14,2))                  AS TotalSales,\n    CAST(SUM(TotalProfit) AS DECIMAL(14,2))                  AS TotalProfit,\n    CAST(AVG(TotalSales)  AS DECIMAL(12,2))                  AS AvgSalesPerProduct\nFROM Classified\nGROUP BY ProfitClass\nORDER BY CASE ProfitClass\n            WHEN 'High Profit'   THEN 1\n            WHEN 'Medium Profit' THEN 2\n            WHEN 'Low Profit'    THEN 3\n            ELSE 4\n         END;",
+ "columns": [
+  "ProfitClass",
+  "ProductCount",
+  "TotalSales",
+  "TotalProfit",
+  "AvgSalesPerProduct"
+ ],
+ "rows": [
+  [
+   "High Profit",
+   27,
+   104784.71,
+   32928.95,
+   3880.92
+  ],
+  [
+   "Medium Profit",
+   134,
+   145251.43,
+   28896.27,
+   1083.97
+  ],
+  [
+   "Low Profit",
+   753,
+   100050.7,
+   16945.41,
+   132.87
+  ],
+  [
+   "Loss",
+   396,
+   151153.06,
+   -39064.27,
+   381.7
+  ]
+ ],
+ "row_count": 4
+}

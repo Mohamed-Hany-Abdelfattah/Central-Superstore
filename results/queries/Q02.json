@@ -1,0 +1,102 @@
+{
+ "id": "Q02",
+ "number": 2,
+ "title": "Most Profitable Cities",
+ "tags": [
+  "JOIN",
+  "TOP"
+ ],
+ "question": "Which cities are most profitable?",
+ "sql": "SELECT TOP (10)\n    l.City                                                   AS City,\n    s.StateName                                              AS State,\n    COUNT(DISTINCT f.OrderID)                                AS TotalOrders,\n    CAST(SUM(f.Sales)  AS DECIMAL(14,2))                     AS TotalSales,\n    CAST(SUM(f.Profit) AS DECIMAL(14,2))                     AS TotalProfit,\n    CAST(SUM(f.Profit) / NULLIF(SUM(f.Sales), 0) * 100 AS DECIMAL(6,2)) AS ProfitMarginPct\nFROM dbo.FactSales AS f\nINNER JOIN dbo.DimOrder AS o\n    ON o.OrderID = f.OrderID\nINNER JOIN dbo.DimLocation AS l\n    ON l.PostalCode = o.PostalCode\nINNER JOIN dbo.DimState AS s\n    ON s.StateID = l.StateID\nGROUP BY l.City, s.StateName\nORDER BY TotalProfit DESC;",
+ "columns": [
+  "City",
+  "State",
+  "TotalOrders",
+  "TotalSales",
+  "TotalProfit",
+  "ProfitMarginPct"
+ ],
+ "rows": [
+  [
+   "Detroit",
+   "Michigan",
+   53,
+   42446.94,
+   13181.79,
+   31.05
+  ],
+  [
+   "Lafayette",
+   "Indiana",
+   7,
+   19630.45,
+   8976.1,
+   45.73
+  ],
+  [
+   "Minneapolis",
+   "Minnesota",
+   13,
+   16870.54,
+   6824.58,
+   40.45
+  ],
+  [
+   "Jackson",
+   "Michigan",
+   14,
+   15420.04,
+   5525.2,
+   35.83
+  ],
+  [
+   "Springfield",
+   "Missouri",
+   14,
+   15051.38,
+   3905.59,
+   25.95
+  ],
+  [
+   "Milwaukee",
+   "Wisconsin",
+   23,
+   11410.22,
+   2793.09,
+   24.48
+  ],
+  [
+   "Indianapolis",
+   "Indiana",
+   12,
+   9306.42,
+   2741.65,
+   29.46
+  ],
+  [
+   "Columbus",
+   "Indiana",
+   16,
+   7960.4,
+   2522.48,
+   31.69
+  ],
+  [
+   "Midland",
+   "Michigan",
+   5,
+   5291.51,
+   2293.68,
+   43.35
+  ],
+  [
+   "Richmond",
+   "Indiana",
+   14,
+   6235.15,
+   1881.86,
+   30.18
+  ]
+ ],
+ "row_count": 10
+}

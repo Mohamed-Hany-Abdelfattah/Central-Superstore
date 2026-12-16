@@ -1,0 +1,74 @@
+{
+ "id": "Q11",
+ "number": 11,
+ "title": "Yearly KPI & Year-over-Year Growth",
+ "tags": [
+  "JOIN",
+  "LAG Window Function"
+ ],
+ "question": "How did sales, profit and customers evolve year over year?",
+ "sql": "WITH YearlyKPI AS\n(\n    SELECT\n        d.[Year]                                             AS [Year],\n        COUNT(DISTINCT f.OrderID)                            AS TotalOrders,\n        COUNT(DISTINCT o.CustomerID)                         AS ActiveCustomers,\n        SUM(f.Quantity)                                      AS UnitsSold,\n        CAST(SUM(f.Sales)  AS DECIMAL(14,2))                 AS TotalSales,\n        CAST(SUM(f.Profit) AS DECIMAL(14,2))                 AS TotalProfit,\n        CAST(AVG(f.Discount) * 100 AS DECIMAL(6,2))          AS AvgDiscountPct\n    FROM dbo.FactSales AS f\n    INNER JOIN dbo.DimOrder AS o\n        ON o.OrderID = f.OrderID\n    INNER JOIN dbo.DimDate AS d\n        ON d.DateKey = o.OrderDateKey\n    GROUP BY d.[Year]\n)\nSELECT\n    [Year],\n    TotalOrders,\n    ActiveCustomers,\n    UnitsSold,\n    TotalSales,\n    TotalProfit,\n    CAST(TotalProfit / NULLIF(TotalSales, 0) * 100 AS DECIMAL(6,2)) AS ProfitMarginPct,\n    AvgDiscountPct,\n    LAG(TotalSales) OVER (ORDER BY [Year])                  AS PrevYearSales,\n    CAST((TotalSales - LAG(TotalSales) OVER (ORDER BY [Year]))\n         / NULLIF(LAG(TotalSales) OVER (ORDER BY [Year]), 0) * 100 AS DECIMAL(6,2)) AS YoYGrowthPct\nFROM YearlyKPI\nORDER BY [Year];",
+ "columns": [
+  "Year",
+  "TotalOrders",
+  "ActiveCustomers",
+  "UnitsSold",
+  "TotalSales",
+  "TotalProfit",
+  "ProfitMarginPct",
+  "AvgDiscountPct",
+  "PrevYearSales",
+  "YoYGrowthPct"
+ ],
+ "rows": [
+  [
+   2013,
+   230,
+   204,
+   1726,
+   103838.16,
+   539.55,
+   0.52,
+   26.49,
+   null,
+   null
+  ],
+  [
+   2014,
+   234,
+   201,
+   1815,
+   102874.22,
+   11716.8,
+   11.39,
+   24.06,
+   103838.16,
+   -0.93
+  ],
+  [
+   2015,
+   305,
+   261,
+   2359,
+   147429.38,
+   19899.16,
+   13.5,
+   22.21,
+   102874.22,
+   43.31
+  ],
+  [
+   2016,
+   406,
+   325,
+   2880,
+   147098.13,
+   7550.84,
+   5.13,
+   23.96,
+   147429.38,
+   -0.22
+  ]
+ ],
+ "row_count": 4
+}

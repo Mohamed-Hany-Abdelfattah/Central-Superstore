@@ -1,0 +1,403 @@
+[
+ {
+  "id": "Q01",
+  "number": 1,
+  "title": "Sales Analysis by State",
+  "tags": [
+   "JOIN",
+   "Aggregation"
+  ],
+  "question": "Which states generate the highest sales?",
+  "columns": [
+   "State",
+   "TotalOrders",
+   "UnitsSold",
+   "TotalSales",
+   "TotalProfit",
+   "ProfitMarginPct"
+  ],
+  "row_count": 13
+ },
+ {
+  "id": "Q02",
+  "number": 2,
+  "title": "Most Profitable Cities",
+  "tags": [
+   "JOIN",
+   "TOP"
+  ],
+  "question": "Which cities are most profitable?",
+  "columns": [
+   "City",
+   "State",
+   "TotalOrders",
+   "TotalSales",
+   "TotalProfit",
+   "ProfitMarginPct"
+  ],
+  "row_count": 10
+ },
+ {
+  "id": "Q03",
+  "number": 3,
+  "title": "Customer Segment Performance",
+  "tags": [
+   "JOIN",
+   "Aggregation"
+  ],
+  "question": "Which customer segment performs best?",
+  "columns": [
+   "Segment",
+   "TotalOrders",
+   "ActiveCustomers",
+   "UnitsSold",
+   "TotalSales",
+   "TotalProfit",
+   "ProfitMarginPct",
+   "AvgOrderValue",
+   "AvgDiscountPct"
+  ],
+  "row_count": 3
+ },
+ {
+  "id": "Q04",
+  "number": 4,
+  "title": "Monthly Sales Trend (2013-2016)",
+  "tags": [
+   "JOIN DimDate",
+   "Aggregation"
+  ],
+  "question": "What are the monthly sales trends?",
+  "columns": [
+   "Year",
+   "Month",
+   "MonthName",
+   "YearMonth",
+   "TotalOrders",
+   "TotalSales",
+   "TotalProfit"
+  ],
+  "row_count": 48
+ },
+ {
+  "id": "Q05",
+  "number": 5,
+  "title": "Category Discount & Profitability",
+  "tags": [
+   "Multi-table JOIN",
+   "Aggregation"
+  ],
+  "question": "Which product categories have the highest discounts?",
+  "columns": [
+   "Category",
+   "OrderLines",
+   "AvgDiscountPct",
+   "TotalSales",
+   "TotalProfit",
+   "AvgProfit",
+   "ProfitMarginPct"
+  ],
+  "row_count": 3
+ },
+ {
+  "id": "Q06",
+  "number": 6,
+  "title": "Sub-Category Profitability Ranking",
+  "tags": [
+   "Multi-table JOIN",
+   "Aggregation"
+  ],
+  "question": "Which sub-categories create or destroy the most profit?",
+  "columns": [
+   "Category",
+   "SubCategory",
+   "OrderLines",
+   "TotalSales",
+   "TotalProfit",
+   "ProfitMarginPct",
+   "AvgDiscountPct"
+  ],
+  "row_count": 17
+ },
+ {
+  "id": "Q07",
+  "number": 7,
+  "title": "Loss-Making States",
+  "tags": [
+   "JOIN",
+   "GROUP BY + HAVING"
+  ],
+  "question": "Which states generate losses?",
+  "columns": [
+   "State",
+   "TotalOrders",
+   "TotalSales",
+   "TotalProfit",
+   "ProfitMarginPct",
+   "AvgDiscountPct",
+   "LossMakingLines"
+  ],
+  "row_count": 2
+ },
+ {
+  "id": "Q08",
+  "number": 8,
+  "title": "Top 10 Products by Sales",
+  "tags": [
+   "Multi-table JOIN",
+   "TOP"
+  ],
+  "question": "Which products generate the most revenue?",
+  "columns": [
+   "ProductID",
+   "ProductName",
+   "SubCategory",
+   "Category",
+   "UnitsSold",
+   "TotalSales",
+   "TotalProfit",
+   "ProfitMarginPct"
+  ],
+  "row_count": 10
+ },
+ {
+  "id": "Q09",
+  "number": 9,
+  "title": "Shipping Performance by Ship Mode",
+  "tags": [
+   "JOIN",
+   "DATEDIFF"
+  ],
+  "question": "How fast and how profitably does each shipping mode perform?",
+  "columns": [
+   "ShipMode",
+   "TotalOrders",
+   "OrderLines",
+   "AvgShipDays",
+   "MinShipDays",
+   "MaxShipDays",
+   "TotalSales",
+   "TotalProfit"
+  ],
+  "row_count": 4
+ },
+ {
+  "id": "Q10",
+  "number": 10,
+  "title": "Discount Band Impact",
+  "tags": [
+   "CASE",
+   "Aggregation"
+  ],
+  "question": "How does the discount level affect sales and profitability?",
+  "columns": [
+   "DiscountBand",
+   "OrderLines",
+   "AvgDiscountPct",
+   "TotalSales",
+   "TotalProfit",
+   "ProfitMarginPct",
+   "LossMakingLines"
+  ],
+  "row_count": 4
+ },
+ {
+  "id": "Q11",
+  "number": 11,
+  "title": "Yearly KPI & Year-over-Year Growth",
+  "tags": [
+   "JOIN",
+   "LAG Window Function"
+  ],
+  "question": "How did sales, profit and customers evolve year over year?",
+  "columns": [
+   "Year",
+   "TotalOrders",
+   "ActiveCustomers",
+   "UnitsSold",
+   "TotalSales",
+   "TotalProfit",
+   "ProfitMarginPct",
+   "AvgDiscountPct",
+   "PrevYearSales",
+   "YoYGrowthPct"
+  ],
+  "row_count": 4
+ },
+ {
+  "id": "Q12",
+  "number": 12,
+  "title": "Product Profitability Classification",
+  "tags": [
+   "CASE",
+   "CTE"
+  ],
+  "question": "How many products are High Profit, Medium Profit, Low Profit or Loss?",
+  "columns": [
+   "ProfitClass",
+   "ProductCount",
+   "TotalSales",
+   "TotalProfit",
+   "AvgSalesPerProduct"
+  ],
+  "row_count": 4
+ },
+ {
+  "id": "Q13",
+  "number": 13,
+  "title": "State Sales Performance Tiers",
+  "tags": [
+   "CASE",
+   "CTE"
+  ],
+  "question": "How can states be categorized by sales performance?",
+  "columns": [
+   "State",
+   "TotalOrders",
+   "TotalSales",
+   "TotalProfit",
+   "ProfitMarginPct",
+   "SalesPerformanceTier",
+   "ProfitStatus"
+  ],
+  "row_count": 13
+ },
+ {
+  "id": "Q14",
+  "number": 14,
+  "title": "Products with Above-Average Profit",
+  "tags": [
+   "Subquery"
+  ],
+  "question": "Which products earn more total profit than the average product?",
+  "columns": [
+   "ProductID",
+   "ProductName",
+   "Category",
+   "SubCategory",
+   "UnitsSold",
+   "TotalSales",
+   "TotalProfit"
+  ],
+  "row_count": 15
+ },
+ {
+  "id": "Q15",
+  "number": 15,
+  "title": "States Performing Below Average Sales",
+  "tags": [
+   "Subquery"
+  ],
+  "question": "Which states sell below the average state sales benchmark?",
+  "columns": [
+   "State",
+   "TotalOrders",
+   "TotalSales",
+   "TotalProfit",
+   "AvgStateSales",
+   "GapToAvgSales",
+   "ProfitStatus"
+  ],
+  "row_count": 9
+ },
+ {
+  "id": "Q16",
+  "number": 16,
+  "title": "Top-Selling Product per Category",
+  "tags": [
+   "CTE",
+   "ROW_NUMBER",
+   "Subquery-style filter"
+  ],
+  "question": "Which product is the best seller inside each category?",
+  "columns": [
+   "Category",
+   "ProductID",
+   "ProductName",
+   "TotalSales",
+   "TotalProfit"
+  ],
+  "row_count": 3
+ },
+ {
+  "id": "Q17",
+  "number": 17,
+  "title": "High-Discount, Loss-Making Order Lines",
+  "tags": [
+   "CASE",
+   "Filtered Aggregation"
+  ],
+  "question": "How much profit is lost on heavily discounted order lines?",
+  "columns": [
+   "DiscountGroup",
+   "OrderLines",
+   "LossMakingLines",
+   "LossLineRatePct",
+   "TotalSales",
+   "LostProfit"
+  ],
+  "row_count": 3
+ },
+ {
+  "id": "Q18",
+  "number": 18,
+  "title": "Month-over-Month Sales Growth",
+  "tags": [
+   "LAG Window Function",
+   "KPI"
+  ],
+  "question": "Which months grew or declined compared with the previous month?",
+  "columns": [
+   "Month",
+   "TotalSales",
+   "PrevMonthSales",
+   "MoMGrowthPct"
+  ],
+  "row_count": 48
+ },
+ {
+  "id": "Q19",
+  "number": 19,
+  "title": "Executive KPI Scorecard",
+  "tags": [
+   "KPI Calculations",
+   "Aggregation"
+  ],
+  "question": "What are the headline KPIs of the Central region?",
+  "columns": [
+   "TotalSales",
+   "TotalProfit",
+   "ProfitMarginPct",
+   "TotalOrders",
+   "TotalCustomers",
+   "TotalProducts",
+   "TotalUnitsSold",
+   "AvgOrderValue",
+   "AvgLineProfit",
+   "MaxLineSales",
+   "AvgDiscountPct",
+   "LossMakingLinesPct"
+  ],
+  "row_count": 1
+ },
+ {
+  "id": "Q20",
+  "number": 20,
+  "title": "Top 10 Customers by Sales",
+  "tags": [
+   "JOIN",
+   "TOP"
+  ],
+  "question": "Which customers contribute the most revenue and profit?",
+  "columns": [
+   "CustomerID",
+   "CustomerName",
+   "Segment",
+   "TotalOrders",
+   "TotalSales",
+   "TotalProfit",
+   "ProfitMarginPct"
+  ],
+  "row_count": 10
+ }
+]

@@ -1,0 +1,5 @@
+﻿ShipMode,TotalOrders,OrderLines,AvgShipDays,MinShipDays,MaxShipDays,TotalSales,TotalProfit
+Same Day,62,120,0.03,0,1,20415.41,1531.88
+First Class,174,299,2.32,1,3,58746.92,3707.27
+Second Class,224,465,3.33,2,5,103550.01,9114.83
+Standard Class,715,1439,4.99,4,7,318527.56,25352.38
